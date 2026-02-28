@@ -1,0 +1,74 @@
+{
+  "name": "structured_workflow",
+  "description": "经过源码验证的正确结构",
+  "file": null,
+  "task_specs": {
+    "Start": {
+      "class": "src.specs.StartTask.StartTask",
+      "name": "Start",
+      "description": "流程起点",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": [],
+      "outputs": ["decision_node"],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    },
+    "decision_node": {
+      "class": "src.specs.ExclusiveChoice.ExclusiveChoice",
+      "name": "decision_node",
+      "description": "基于属性的排他选择",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": ["Start"],
+      "outputs": ["task_a", "task_b"],
+      "data": {},
+      "defines": {
+        "is_valid": "gAWILg=="
+      },
+      "pre_assign": [],
+      "post_assign": [],
+      "cond_task_specs": [
+        [
+          ["src.operators.Equal", [
+            ["Attrib", "category"],
+            ["value", "A"]
+          ]],
+          "task_a"
+        ]
+      ],
+      "default_task_spec": "task_b",
+      "choice": null
+    },
+    "task_a": {
+      "class": "src.specs.Simple.Simple",
+      "name": "task_a",
+      "description": "分支 A 任务",
+      "manual": true,
+      "lookahead": 2,
+      "inputs": ["decision_node"],
+      "outputs": [],
+      "data": {
+        "priority": "gAWVCAAAAAAAAACMBGhpZ2iULg=="
+      },
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    },
+    "task_b": {
+      "class": "src.specs.Simple.Simple",
+      "name": "task_b",
+      "description": "分支 B 任务",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": ["decision_node"],
+      "outputs": [],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    }
+  }
+}

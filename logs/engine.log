@@ -1,0 +1,36 @@
+2026-02-28 15:54:43,392 - src.server.main - INFO - 加载执行器配置: /home/zhangyan/job/emgency_fsm/config/executors.yaml
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: send_email -> <RemoteServiceExecutor(name=send_email)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: send_email -> <RemoteServiceExecutor(name=send_email)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: process_payment -> <RemoteServiceExecutor(name=process_payment)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: process_payment -> <RemoteServiceExecutor(name=process_payment)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: notify_user -> <RemoteServiceExecutor(name=notify_user)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: notify_user -> <RemoteServiceExecutor(name=notify_user)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: create_order -> <RemoteServiceExecutor(name=create_order)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: create_order -> <RemoteServiceExecutor(name=create_order)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: validate_order -> <RemoteServiceExecutor(name=validate_order)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: validate_order -> <RemoteServiceExecutor(name=validate_order)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: check_inventory -> <RemoteServiceExecutor(name=check_inventory)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: check_inventory -> <RemoteServiceExecutor(name=check_inventory)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: calculate_price -> <RemoteServiceExecutor(name=calculate_price)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: calculate_price -> <RemoteServiceExecutor(name=calculate_price)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: risk_assessment -> <RemoteServiceExecutor(name=risk_assessment)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: risk_assessment -> <RemoteServiceExecutor(name=risk_assessment)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: credit_check -> <RemoteServiceExecutor(name=credit_check)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: credit_check -> <RemoteServiceExecutor(name=credit_check)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: fraud_detection -> <RemoteServiceExecutor(name=fraud_detection)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: fraud_detection -> <RemoteServiceExecutor(name=fraud_detection)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: arrange_delivery -> <RemoteServiceExecutor(name=arrange_delivery)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: arrange_delivery -> <RemoteServiceExecutor(name=arrange_delivery)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: warehouse_pickup -> <RemoteServiceExecutor(name=warehouse_pickup)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: warehouse_pickup -> <RemoteServiceExecutor(name=warehouse_pickup)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 注册执行器: express_delivery -> <RemoteServiceExecutor(name=express_delivery)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 注册执行器: express_delivery -> <RemoteServiceExecutor(name=express_delivery)>
+2026-02-28 15:54:43,397 - src.executors.registry - INFO - 设置默认执行器: <LocalExecutor(name=local_executor)>
+2026-02-28 15:54:43,397 - src.executors.config_loader - INFO - 设置默认执行器: <LocalExecutor(name=local_executor)>
+2026-02-28 15:54:43,397 - src.server.main - INFO - 已注册的任务类型: ['send_email', 'process_payment', 'notify_user', 'create_order', 'validate_order', 'check_inventory', 'calculate_price', 'risk_assessment', 'credit_check', 'fraud_detection', 'arrange_delivery', 'warehouse_pickup', 'express_delivery']
+INFO:     Started server process [785630]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('0.0.0.0', 8000): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

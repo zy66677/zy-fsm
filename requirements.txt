@@ -1,0 +1,30 @@
+# Core dependencies for emergency_fsm workflow engine
+# Python 3.8+ required
+
+# No external dependencies required for core functionality
+# All modules use Python standard library only:
+# - json
+# - pickle
+# - uuid
+# - logging
+# - re
+# - time
+# - copy
+# - base64
+# - sys
+# - abc
+# - functools
+
+# HTTP Server dependencies
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+
+# Optional: For development and testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Optional: For code quality
+pylint>=2.15.0
+black>=22.0.0
+mypy>=0.990

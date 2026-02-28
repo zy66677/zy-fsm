@@ -1,0 +1,46 @@
+{
+  "name": "simple_workflow",
+  "description": "A simple sequential workflow",
+  "file": null,
+  "task_specs": {
+    "Start": {
+      "class": "src.specs.StartTask.StartTask",
+      "name": "Start",
+      "description": "",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": [],
+      "outputs": ["task1"],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    },
+    "task1": {
+      "class": "src.specs.Simple.Simple",
+      "name": "task1",
+      "description": "First task",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": ["Start"],
+      "outputs": ["task2"],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    },
+    "task2": {
+      "class": "src.specs.Simple.Simple",
+      "name": "task2",
+      "description": "Second task",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": ["task1"],
+      "outputs": [],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    }
+  }
+}

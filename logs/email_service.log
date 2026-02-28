@@ -1,0 +1,9 @@
+/home/zhangyan/job/emgency_fsm/examples/services/email_service.py:30: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  class TaskExecuteRequest(BaseModel):
+2026-02-28 15:54:40,348 - __main__ - INFO - 启动邮件发送服务...
+INFO:     Started server process [785528]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('0.0.0.0', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

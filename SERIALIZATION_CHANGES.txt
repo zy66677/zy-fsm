@@ -1,0 +1,68 @@
+序列化功能注释总结
+==================
+
+修改日期: 2026-02-28
+
+## 修改原因
+项目只使用反序列化功能（JSON → Python），不需要序列化功能（Python → JSON）
+
+## 修改内容
+
+### 1. src/serializer/dict.py
+已注释的序列化方法：
+- serialize_dict()
+- serialize_list()
+- serialize_attrib()
+- serialize_pathattrib()
+- serialize_operator()
+- serialize_operator_equal()
+- serialize_operator_not_equal()
+- serialize_operator_greater_than()
+- serialize_operator_less_than()
+- serialize_operator_match()
+- serialize_task_spec()
+- serialize_exclusive_choice()
+- serialize_join()
+- serialize_multi_choice()
+- serialize_multi_instance()
+- serialize_simple()
+- serialize_start_task()
+- serialize_workflow_spec()
+- serialize_workflow()
+- serialize_task()
+
+保留的方法：
+- serialize_arg() - 被 Operator.serialize() 调用，需要保留
+- 所有 deserialize_*() 方法 - 项目需要使用
+
+### 2. 测试文件修改
+已删除/注释的测试：
+- tests/test_integration.py:
+  * test_complete_workflow_lifecycle() - 测试暂停/恢复
+  * test_workflow_persistence() - 测试保存到文件
+  
+- tests/test_json_workflows.py:
+  * test_serialize_and_deserialize_workflow() - 测试往返序列化
+  * test_workflow_serialization_with_data() - 测试带数据的序列化
+  
+- tests/test_task_specs.py:
+  * test_task_spec_serialization() - 测试任务规格序列化
+  
+- tests/test_operators.py:
+  * test_operator_serialization() - 测试操作符序列化
+
+保留的测试：
+- 所有反序列化相关的测试
+- 所有工作流执行测试
+- 所有业务逻辑测试
+
+## 影响范围
+- 业务代码：无影响（从未使用序列化功能）
+- 测试代码：删除了 6 个序列化相关测试
+- 功能：反序列化功能完全保留，正常使用
+
+## 验证
+业务代码中唯一的序列化器使用：
+src/server/executor.py:54 - wf_spec = self.serializer.deserialize_workflow_spec(spec_json)
+
+确认：只使用反序列化，不使用序列化

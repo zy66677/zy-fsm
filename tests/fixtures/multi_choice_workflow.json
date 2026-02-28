@@ -1,0 +1,80 @@
+{
+  "name": "multi_choice_workflow",
+  "description": "Workflow with multi-choice branching",
+  "file": null,
+  "task_specs": {
+    "Start": {
+      "class": "src.specs.StartTask.StartTask",
+      "name": "Start",
+      "description": "",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": [],
+      "outputs": ["choice"],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    },
+    "choice": {
+      "class": "src.specs.MultiChoice.MultiChoice",
+      "name": "choice",
+      "description": "Multi-choice decision",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": ["Start"],
+      "outputs": ["branch_a", "branch_b"],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": [],
+      "cond_task_specs": [
+        [["value", true], "branch_a"],
+        [["value", true], "branch_b"]
+      ],
+      "choice": null
+    },
+    "branch_a": {
+      "class": "src.specs.Simple.Simple",
+      "name": "branch_a",
+      "description": "Branch A",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": ["choice"],
+      "outputs": ["join"],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    },
+    "branch_b": {
+      "class": "src.specs.Simple.Simple",
+      "name": "branch_b",
+      "description": "Branch B",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": ["choice"],
+      "outputs": ["join"],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": []
+    },
+    "join": {
+      "class": "src.specs.Join.Join",
+      "name": "join",
+      "description": "Join branches",
+      "manual": false,
+      "lookahead": 2,
+      "inputs": ["branch_a", "branch_b"],
+      "outputs": [],
+      "data": {},
+      "defines": {},
+      "pre_assign": [],
+      "post_assign": [],
+      "split_task": "choice",
+      "threshold": {"__bytes__": "gAVLAi4="},
+      "cancel_remaining": false
+    }
+  }
+}
